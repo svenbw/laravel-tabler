@@ -34,6 +34,10 @@ if (! function_exists('__wrap')) {
 
         $replacesWrapped = [];
         foreach ($replace as $replaceKey => $replaceText) {
+            // The result is meant to be rendered unescaped, so every replacement
+            // value must be escaped here. Pass an Htmlable to opt out deliberately.
+            $replaceText = e($replaceText);
+
             if (array_key_exists($replaceKey, $wrap)) {
                 $openTag = $wrap[$replaceKey];
                 if (preg_match('/^(\S*)/', $openTag, $matches) === 1) {
