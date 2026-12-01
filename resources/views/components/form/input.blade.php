@@ -27,7 +27,7 @@
         @class(['form-control', 'is-invalid' => $isInvalid, 'ps-0' => !!$prependText, 'text-end pe-0' => !!$appendText])
         name="{{ $name }}"
         id="{{ $id }}"
-        {{ $attributes->whereStartsWith(['wire:', 'x-', '@', 'aria-'])->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
+        {{ $attributes->whereStartsWith(['wire:', 'x-', '@', 'aria-', 'autocomplete', 'inputmode'])->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
         @if($placeholder) placeholder="{{ $placeholder }}" @endif
         @if($attributes->has('autonumeric')) data-auto-numeric @endif
         @if($attributes->has('autofocus')) autofocus @endif

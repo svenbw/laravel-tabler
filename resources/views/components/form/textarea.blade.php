@@ -15,7 +15,7 @@
         @class(['form-control', 'is-invalid' => $isInvalid])
         name="{{ $name }}"
         id="{{ $id }}"
-        {{ $attributes->whereStartsWith(['wire:', 'x-', '@', 'aria-'])->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
+        {{ $attributes->whereStartsWith(['wire:', 'x-', '@', 'aria-', 'autocomplete', 'inputmode'])->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
         @isset($rows) rows="{{ $rows }}" @endisset
         @if($autosize) @unless($attributes->has('x-data')) x-data @endunless x-autosize @endif
         @if($placeholder) placeholder="{{ $placeholder }}" @endif

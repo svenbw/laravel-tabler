@@ -32,8 +32,8 @@ Everything else is a Blade component under the `tabler::` namespace, see
 
 ## Configuration
 
-`config/tabler.php` covers the navigation style, the logo, linked routes and the
-Vite entry points, each documented inline. Translations can be published with
+`config/tabler.php` covers the navigation style, the logo, linked routes, the
+autocomplete of form cards and the Vite entry points, each documented inline. Translations can be published with
 `php artisan vendor:publish --tag=tabler-lang`.
 
 ## Credits

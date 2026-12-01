@@ -43,7 +43,7 @@
             @if($placeholder) placeholder="{{ $placeholder }}" @endif
             @if($readonly) readonly @endif
             @if($disabled) disabled @endif
-            {{ $attributes->whereStartsWith('aria-')->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
+            {{ $attributes->whereStartsWith(['aria-', 'autocomplete'])->except(['aria-describedby', 'aria-required', 'aria-invalid']) }}
             @if($required) aria-required="true" @endif
             @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
             @if($isInvalid) aria-invalid="true" @endif

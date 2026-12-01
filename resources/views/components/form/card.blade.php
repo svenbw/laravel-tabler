@@ -1,4 +1,4 @@
-@props(['header', 'action', 'headerButtons' => null, 'buttons' => null, 'class' => null ])
+@props(['header', 'action', 'headerButtons' => null, 'buttons' => null, 'class' => null, 'autocomplete' => config('tabler.form_autocomplete', 'off')])
 @use('Svenbw\LaravelTabler\Services\CardButtons')
 @php
     $headerButtons = CardButtons::make($headerButtons);
@@ -24,9 +24,9 @@
     @endisset
     @if($submitAction !== null)
         @if(str_starts_with($submitAction, 'wire:'))
-            <form {{ $submitAction }} autocomplete="off">
+            <form {{ $submitAction }} @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif>
         @else
-            <form action="{{ $submitAction }}" method="post" enctype="multipart/form-data" autocomplete="off">
+            <form action="{{ $submitAction }}" method="post" enctype="multipart/form-data" @if($autocomplete) autocomplete="{{ $autocomplete }}" @endif>
             @csrf
         @endif
     @endif

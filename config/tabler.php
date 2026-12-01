@@ -149,6 +149,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Form autocomplete
+    |--------------------------------------------------------------------------
+    | The autocomplete attribute <x-tabler::form.card> puts on its form. 'off'
+    | keeps browsers from filling in saved names and passwords where they do
+    | not belong, such as a form an administrator uses to create a user. Set
+    | it to null to leave the attribute out, so every field decides with its
+    | own autocomplete. A card can still pass its own `autocomplete`, or false
+    | to leave the attribute out for that form only.
+    |
+    */
+
+    'form_autocomplete' => 'off',
+
+    /*
+    |--------------------------------------------------------------------------
     | Vite
     |--------------------------------------------------------------------------
     | The entry points the layouts hand to @vite. The package ships no compiled
